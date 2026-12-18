@@ -1,0 +1,357 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #f1f2ee;
+    color: #111214;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: #f1f2ee;
+    color: #111214;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #ffe600;
+    color: #111214;
+  }
+}
+
+/* Signature Arknights: Endfield 45-degree chamfered corners */
+.chamfer-box {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 18px) 0,
+    100% 18px,
+    100% 100%,
+    18px 100%,
+    0 calc(100% - 18px)
+  );
+}
+
+.chamfer-sm {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% 100%,
+    10px 100%,
+    0 calc(100% - 10px)
+  );
+}
+
+/* Subtle diagonal industrial hazard stripe accent */
+.hazard-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #ffe600,
+    #ffe600 8px,
+    #111214 8px,
+    #111214 16px
+  );
+}
+
+.hazard-stripe-subtle {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(17, 18, 20, 0.14),
+    rgba(17, 18, 20, 0.14) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+/* Subtle blueprint grid backdrop */
+.endfield-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(17, 18, 20, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 18, 20, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.endfield-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Editorial ticker marquee */
+@keyframes endfield-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: endfield-marquee 30s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: endfield-marquee 42s linear infinite reverse;
+  will-change: transform;
+}
+
+/* Optical scan veil (compositor-only) */
+@keyframes optical-scan {
+  0% {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(0, 440%, 0);
+    opacity: 0;
+  }
+}
+
+.animate-optical-scan {
+  animation: optical-scan 6.5s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+/* Living Ken Burns camera drift for all showcase & hero artwork */
+@keyframes endfield-kenburns {
+  0% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-1.4%, -0.9%, 0);
+  }
+  100% {
+    transform: scale(1.05) translate3d(1.2%, 0.7%, 0);
+  }
+}
+
+.animate-image-kenburns {
+  animation: endfield-kenburns 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes reticle-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.035);
+  }
+}
+
+.animate-reticle-breathe {
+  animation: reticle-breathe 4.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Staggered hero entrance */
+@keyframes hero-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-enter {
+  animation: hero-enter 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Modal & Stage crossfade entrance */
+@keyframes modal-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.988);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-modal-enter {
+  animation: modal-enter 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes stage-swap {
+  0% {
+    opacity: 0;
+    transform: translate3d(8px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-stage-swap {
+  animation: stage-swap 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Living orbital reticle & signal path */
+@keyframes signal-dash {
+  0% {
+    stroke-dashoffset: 480;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-signal-dash {
+  stroke-dasharray: 480;
+  animation: signal-dash 5.5s linear infinite;
+}
+
+@keyframes slow-orbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-orbit {
+  transform-origin: center;
+  animation: slow-orbit 24s linear infinite;
+}
+
+.animate-slow-orbit-reverse {
+  transform-origin: center;
+  animation: slow-orbit 36s linear infinite reverse;
+}
+
+/* Click shockwave ripple for tactical cursor */
+@keyframes cursor-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.4) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+.animate-cursor-ripple {
+  animation: cursor-ripple 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Pointer-tracking radial spotlight surface */
+.spotlight-surface {
+  position: relative;
+}
+
+.spotlight-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 230, 0, 0.11),
+    transparent 60%
+  );
+}
+
+.spotlight-surface:hover::after {
+  opacity: 1;
+}
+
+/* Staggered specification / dossier item entrance */
+@keyframes item-glide {
+  0% {
+    opacity: 0;
+    transform: translate3d(-10px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-item-glide {
+  animation: item-glide 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Subtle tactical diamond breathing for active indicators */
+@keyframes tactical-breathe {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.18) rotate(45deg);
+    opacity: 1;
+  }
+}
+
+.animate-tactical-breathe {
+  animation: tactical-breathe 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-slow,
+  .animate-optical-scan,
+  .animate-image-kenburns,
+  .animate-reticle-breathe,
+  .animate-hero-enter,
+  .animate-modal-enter,
+  .animate-stage-swap,
+  .animate-signal-dash,
+  .animate-slow-orbit,
+  .animate-slow-orbit-reverse,
+  .animate-cursor-ripple,
+  .animate-item-glide,
+  .animate-tactical-breathe {
+    animation: none;
+  }
+}
+
+/* Clean industrial scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e4e5e0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8e929b;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #111214;
+}
